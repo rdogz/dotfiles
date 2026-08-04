@@ -1,0 +1,22 @@
+[general]
+sleep_timer = 3
+noise_reduction = 0.88
+framerate = 60
+
+[color]
+
+; Pywal colors
+gradient = 1
+gradient_count = 8
+gradient_color_1 = '#B25344'
+gradient_color_2 = '#B25344'
+gradient_color_3 = '#912D2E'
+gradient_color_4 = '#912D2E'
+gradient_color_5 = '#634F5C'
+gradient_color_6 = '#634F5C'
+gradient_color_7 = '#634F5C'
+gradient_color_8 = '#634F5C'
+
+
+[input]
+sensitivity = 100

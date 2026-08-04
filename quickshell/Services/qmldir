@@ -1,0 +1,7 @@
+singleton NotificationService 1.0 NotificationService.qml
+singleton NetworkService 1.0 NetworkService.qml
+singleton PowerProfileService 1.0 PowerProfileService.qml
+singleton BrightnessService 1.0 BrightnessService.qml
+singleton NightLightService 1.0 NightLightService.qml
+singleton PowerService 1.0 PowerService.qml
+singleton SystemStatsService 1.0 SystemStatsService.qml
