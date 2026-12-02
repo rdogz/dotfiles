@@ -1,0 +1,20 @@
+{
+  "theme": {
+    "palette": {
+      "bg": "180a15",
+      "bgAlpha": 0.9,
+      "surface": "180a15",
+      "ink": "c5c1c4",
+      "fillBase": "c5c1c4",
+      "fillAlpha": 0.08,
+      "fillStrongAlpha": 0.15,
+      "hairlineBase": "c5c1c4",
+      "hairlineAlpha": 0.1,
+      "border": "c5c1c4",
+      "borderAlpha": 0.14,
+      "accent": "ffb634",
+      "accentInk": "16121a",
+      "error": "ffb634"
+    }
+  }
+}
