@@ -1,0 +1,81 @@
+# Notification popups in the waybar design language (see ~/.config/waybar/DESIGN.md):
+# translucent crust glass with a hairline border, blurred by Hyprland's layer rule for the
+# "notifications" namespace, caption / title / body type, and the accent for interaction.
+# Colours are the @ds_* tokens from theme.css written out as #RRGGBBAA:
+#   bg ds_bg (crust #16161e) | fg ds_fg #c0caf5 | dim ds_fg_dim #a9b1d6 | muted ds_fg_muted #737aa2
+#   accent ds_accent #7aa2f7 | danger ds_danger #f7768e | border ds_fg at 18 % = #c0caf52e
+[global]
+    # --- placement: top right, clear of the floating bar
+    follow = mouse
+    layer = overlay
+    origin = top-right
+    offset = (14, 10)
+    width = (320, 400)
+    height = (0, 300)
+    gap_size = 8
+    notification_limit = 5
+
+    # --- glass card
+    corner_radius = 16
+    corners = all
+    frame_width = 1
+    frame_color = "#c0caf52e"
+    background = "#16161eb8"
+    foreground = "#c0caf5"
+    highlight = "#7aa2f7"
+    padding = 14
+    horizontal_padding = 16
+    text_icon_padding = 14
+    separator_height = 0
+
+    # --- type: caption (app), title, body. Same font as the flyouts.
+    font = JetBrainsMono NFP 10
+    markup = full
+    format = "<span size='small' foreground='#737aa2'>%a</span>\n<b>%s</b>\n<span foreground='#a9b1d6'>%b</span>"
+    alignment = left
+    vertical_alignment = center
+    word_wrap = yes
+    ellipsize = end
+    line_height = 2
+    show_indicators = no
+    hide_duplicate_count = false
+    stack_duplicates = true
+
+    # --- icon / thumbnail
+    icon_position = left
+    min_icon_size = 40
+    max_icon_size = 64
+    icon_corner_radius = 10
+    enable_recursive_icon_lookup = true
+
+    # --- progress bar (volume, brightness, ...)
+    progress_bar = true
+    progress_bar_height = 8
+    progress_bar_frame_width = 0
+    progress_bar_corner_radius = 4
+    progress_bar_min_width = 150
+
+    # --- mouse: click closes, middle click runs the action, right click clears all
+    mouse_left_click = close_current
+    mouse_middle_click = do_action, close_current
+    mouse_right_click = close_all
+
+[urgency_low]
+    background = "#16161e8c"
+    foreground = "#a9b1d6"
+    timeout = 4
+
+[urgency_normal]
+    timeout = 6
+
+[urgency_critical]
+    background = "#2a1620b8"
+    frame_color = "#f7768e99"
+    highlight = "#f7768e"
+    timeout = 0
+
+# The sound rule is separate from the look: its volume is set from the waybar notification
+# flyout (see ~/.config/waybar/scripts/notif-sound.sh).
+[sound]
+    summary = "*"
+    script = @HOME@/.config/waybar/scripts/notif-sound.sh
