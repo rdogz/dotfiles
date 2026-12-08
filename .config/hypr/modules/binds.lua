@@ -50,5 +50,14 @@ hl.bind("SUPER + down",  hl.dsp.focus({ direction = "down" }))
 -- Drag
 hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { mouse = true })    -- ALT + LMB: Move a window by dragging more than 10px.
 
--- Obs push to talk
-hl.bind("mouse:275", hl.dsp.pass({ window = "class:^(com\\.obs\\.Studio)$" }))
+
+-- Screen brightness
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl s +5%"))
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl s 5%-"))
+
+
+-- Volume and Media Control
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("pamixer -i 5"), { repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("pamixer -d 5"), { repeating = true })
+hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("pamixer --default-source -t"))
+hl.bind("XF86AudioMute", hl.dsp.exec_cmd("pamixer -t"))
